@@ -437,7 +437,7 @@ html[lang=en] .credit.sm{direction:ltr}
 /*VOICE-DATA-START*/
 /* What the voice actually reads: a ta marbuta with no vowel after it (end of سَمَكَة، ذُرَة…) is read as a
    clear pausal "هْ" (سَمَكَهْ), so the voice never drops it and says "سَمَك". The screen keeps the normal spelling. */
-const SPOKEN=t=>String(t).replace(/ة(?![ً-ْ])/g,'هْ');
+const SPOKEN=t=>{t=String(t);if(typeof SAY_AS!=='undefined')for(const k in SAY_AS)t=t.split(k).join(SAY_AS[k]);return t.replace(/ة(?![ً-ْ])/g,'هْ');}; // SAY_AS (if a game has it): words the voice misreads, said another way
 const LETTERS_AR=[
  {ch:'أ',name:'أَلِف',gen:'الْأَلِفِ',word:'أَرْنَب',pic:'🐰'},
  {ch:'ب',name:'بَاء',gen:'الْبَاءِ',word:'بَطَّة',pic:'🦆'},
@@ -627,6 +627,9 @@ const ITEMS=(()=>{
     ['grapes',12,'🍇','عِنَب','Grapes'],['watermelon',12,'🍉','بِطِّيخ','Watermelon'],['tree',15,'🌳','شَجَرَة','Tree'],['palm',20,'🌴','نَخْلَة','Palm tree'],['apple',15,'🍎','تُفَّاحَة','Apple']]);
   return out;
 })();
+
+/* the voice misreads a hamza with tanween at the end («أَضْوَاءً»): written correctly, said without the marks (chosen by ear) */
+var SAY_AS={'رَكَّبْنَا أَضْوَاءً تَلْمَعُ!':'ركبنا أضواء تلمع!','أَضْوَاءٌ':'أضواء'};
 /*VOICE-DATA-END*/
 /* How each letter is written, used to show the start point and direction in the tracing game.
    Each letter = list of strokes in writing order; each stroke = points [x,y] inside the letter's
