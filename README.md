@@ -12,6 +12,8 @@ Designed by Nour Eldin Salah — a sadaqah jariyah for his parents, may God forg
 ▶️ **العب مباشرة في المتصفح / Play in the browser:** https://nourmarzouka.github.io/letter-world-game/
 🎮 **كل الألعاب / All the games:** https://nourmarzouka.github.io/kids-learning-games/
 
+⬇️ **تحميل للعب بدون إنترنت / Download for offline play:** https://nourmarzouka.github.io/letter-world-game/portable/LetterWorld.html
+
 بدون إنترنت: افتح الملف [`portable/LetterWorld.html`](portable/LetterWorld.html) في أي متصفح.
 Offline: open [`portable/LetterWorld.html`](portable/LetterWorld.html) in any browser.
 
